@@ -1,6 +1,6 @@
 # Estimating parity at fixed confidence
 
-Let $`P=Z^{\otimes n}`$ and $`\mu=\operatorname{Tr}(P\rho)`$ for an arbitrary input state $`\rho`$. Each trial consumes one independent copy, whether or not its erasure pattern permits a parity readout. Write $`p_*`$ for the optimal per-copy information at the center of the [hard family](01-terminal-erasure.md), using the [Pauli-path optimum](02-noisy-circuits.md) when the circuit is noisy. In both cases, an attaining circuit maps the target along one Pauli path to a final string $`Q`$, with calibrated signed gain $`a`$ and support survival probability $`q`$. Thus $`p_*=qa^2`$, with $`a=1`$ for the noiseless CNOT construction.
+Let $`P=Z^{\otimes n}`$ and $`\mu=\mathrm{Tr}(P\rho)`$ for an arbitrary input state $`\rho`$. Each trial consumes one independent copy, whether or not its erasure pattern permits a parity readout. Write $`p_*`$ for the optimal per-copy information at the center of the [hard family](01-terminal-erasure.md), using the [Pauli-path optimum](02-noisy-circuits.md) when the circuit is noisy. In both cases, an attaining circuit maps the target along one Pauli path to a final string $`Q`$, with calibrated signed gain $`a`$ and support survival probability $`q`$. Thus $`p_*=qa^2`$, with $`a=1`$ for the noiseless CNOT construction.
 
 For $`p_*\gt 0`$ and $`0\lt \epsilon,\delta\leq 1/4`$, the minimax number of copies needed for $`|\widehat\mu-\mu|\leq\epsilon`$ with probability at least $`1-\delta`$ satisfies
 
@@ -30,14 +30,14 @@ Take the two inputs $`\rho_{\pm t}=2^{-n}(I\pm tP)`$ where $`t=2\epsilon\leq 1/2
 
 ```math
 \omega_\theta=\bigoplus_R\pi_R\,2^{-|R|}(I_R+\theta B_R),
-\qquad B_R=2^{-|R^c|}\operatorname{Tr}_{R^c}\Phi(P).
+\qquad B_R=2^{-|R^c|}\mathrm{Tr}_{R^c}\Phi(P).
 ```
 
 Unitality and positivity give $`-I_R\preceq B_R\preceq I_R`$. Both states use the same flags and commute blockwise. For an eigenvalue $`b`$ of $`B_R`$, their conditional eigenvalues differ by $`2tb/2^{|R|}`$ and the eigenvalue under $`-t`$ is at least $`(1-t)/2^{|R|}`$. The classical inequality $`D(p\Vert q)\leq\sum_i(p_i-q_i)^2/q_i`$ follows from $`\log x\leq x-1`$. Applied in the common eigenbasis it gives
 
 ```math
 D(\omega_{+t}\Vert\omega_{-t})
-\leq\frac{4t^2}{1-t}\sum_R\pi_R 2^{-|R|}\operatorname{Tr}(B_R^2)
+\leq\frac{4t^2}{1-t}\sum_R\pi_R 2^{-|R|}\mathrm{Tr}(B_R^2)
 \leq 8t^2p_*.
 ```
 

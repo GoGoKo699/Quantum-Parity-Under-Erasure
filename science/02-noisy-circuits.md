@@ -29,7 +29,7 @@ Let $`\rho_\theta=2^{-n}(I+\theta P)`$ for $`|\theta|\le1`$. Its parity expectat
 ```math
 W_* =
 \max_{Q_0=P,\ldots,Q_D}
-\pi(\operatorname{supp}Q_D)
+\pi(\mathrm{supp}Q_D)
 \prod_{t=1}^{D}a_t(Q_t)^2 ,
 ```
 
@@ -37,24 +37,24 @@ where the maximum is over allowed paths. If $`W_*\gt 0`$, an unbiased estimator 
 
 ### Terminal information
 
-Write $`\langle A,B\rangle=2^{-n}\operatorname{Tr}(A^\dagger B)`$ for the normalized Hilbert–Schmidt inner product, and let $`\mathcal C`$ be the noisy control circuit. For each flag set $`R`$, the conditional output of the family is
+Write $`\langle A,B\rangle=2^{-n}\mathrm{Tr}(A^\dagger B)`$ for the normalized Hilbert–Schmidt inner product, and let $`\mathcal C`$ be the noisy control circuit. For each flag set $`R`$, the conditional output of the family is
 
 ```math
 2^{-|R|}(I_R+\theta H_R),\qquad
-H_R=2^{-|R^c|}\operatorname{Tr}_{R^c}\mathcal C(P).
+H_R=2^{-|R^c|}\mathrm{Tr}_{R^c}\mathcal C(P).
 ```
 
-The family commutes within each flag block. At $`\theta=0`$ its logarithmic derivative in that block is $`H_R`$, and its quantum Fisher information is $`2^{-|R|}\operatorname{Tr}(H_R^2)`$. The flags have no information by themselves, so the total is the average over $`R`$. In the orthonormal Pauli basis, the normalized partial trace keeps exactly the terms supported in $`R`$. If $`\mathcal C(P)=\sum_Q c_Q Q`$, this gives
+The family commutes within each flag block. At $`\theta=0`$ its logarithmic derivative in that block is $`H_R`$, and its quantum Fisher information is $`2^{-|R|}\mathrm{Tr}(H_R^2)`$. The flags have no information by themselves, so the total is the average over $`R`$. In the orthonormal Pauli basis, the normalized partial trace keeps exactly the terms supported in $`R`$. If $`\mathcal C(P)=\sum_Q c_Q Q`$, this gives
 
 ```math
-F(0)=\sum_Q |c_Q|^2\,\pi(\operatorname{supp}Q).
+F(0)=\sum_Q |c_Q|^2\,\pi(\mathrm{supp}Q).
 ```
 
 In particular the Fisher quadratic form is diagonal on the output Pauli labels.
 
 ### Backward optimization
 
-Set $`w_D(Q)=\pi(\operatorname{supp}Q)`$. For $`t=D,\ldots,1`$, fill a table by
+Set $`w_D(Q)=\pi(\mathrm{supp}Q)`$. For $`t=D,\ldots,1`$, fill a table by
 
 ```math
 w_{t-1}(A)=\max_{B:\, A\to B\ \mathrm{allowed\ at\ layer}\ t}
@@ -69,7 +69,7 @@ The terminal form gives the induction base. The initial derivative is the single
 
 Trace back any maximizing path and use block Cliffords to implement its transitions. Then $`\mathcal C(P)=LQ_D`$ and $`\mathcal C^\dagger(Q_D)=LP`$, where $`L`$ is the signed product of the path attenuations. The adjoint identity holds because each selected Clifford maps one Pauli exactly to another, and each adjoint noise step multiplies that same Pauli by its eigenvalue.
 
-For $`S=\operatorname{supp}Q_D`$, report zero when the survivor set omits a site of $`S`$. If $`S\subseteq R`$, measure the indicated local Pauli on each of those cells and multiply the signs, giving $`Y`$. The one-shot score is $`Y/[\pi(S)L]`$ on this event. For any input state, the sign has conditional mean $`L\langle P\rangle`$, and the score has second moment $`1/[\pi(S)L^2]=W_*^{-1}`$. This proves unbiasedness and the claimed variance. The information bound and the classical Cramér–Rao inequality on $`\rho_\theta`$ at zero give the converse for unbiased estimators, since any readout has classical information at most the quantum information.
+For $`S=\mathrm{supp}Q_D`$, report zero when the survivor set omits a site of $`S`$. If $`S\subseteq R`$, measure the indicated local Pauli on each of those cells and multiply the signs, giving $`Y`$. The one-shot score is $`Y/[\pi(S)L]`$ on this event. For any input state, the sign has conditional mean $`L\langle P\rangle`$, and the score has second moment $`1/[\pi(S)L^2]=W_*^{-1}`$. This proves unbiasedness and the claimed variance. The information bound and the classical Cramér–Rao inequality on $`\rho_\theta`$ at zero give the converse for unbiased estimators, since any readout has classical information at most the quantum information.
 
 The table is an exact offline calculation. A direct implementation uses exponentially many Pauli labels in general. After compilation, each shot uses the scheduled local Clifford gates, one terminal measurement round, and a classical product of the retained signs.
 

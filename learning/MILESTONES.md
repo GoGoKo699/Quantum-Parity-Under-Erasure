@@ -20,7 +20,7 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Question.** How does a product of binary signs become a quantum observable?
 
-**Target.** Identify $`P=Z^{\otimes n}`$, its two eigenvalues, and its mean $`\operatorname{Tr}(\rho P)`$.
+**Target.** Identify $`P=Z^{\otimes n}`$, its two eigenvalues, and its mean $`\mathrm{Tr}(\rho P)`$.
 
 **Dependencies.** M01.
 

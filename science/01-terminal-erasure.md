@@ -16,24 +16,24 @@ Consider the valid one-parameter family $`\rho_\theta=2^{-n}(I+\theta P)`$ for $
 p_*=\max_{S:\, B(S)=[n]}\Pr(S\subseteq R).
 ```
 
-A circuit of CNOTs attains the maximum. It compresses the parity to one $`Z`$ string on an optimal set $`S`$. Whenever $`S\subseteq R`$, local $`Z`$ readout and multiplication of the outcomes give a parity sample with mean $`\operatorname{Tr}(\rho P)`$ for every input. The success probability is $`p_*`$, independent of the state. The [estimation theorem](03-estimation.md) turns this into a sharp sample bound with every preparation charged.
+A circuit of CNOTs attains the maximum. It compresses the parity to one $`Z`$ string on an optimal set $`S`$. Whenever $`S\subseteq R`$, local $`Z`$ readout and multiplication of the outcomes give a parity sample with mean $`\mathrm{Tr}(\rho P)`$ for every input. The success probability is $`p_*`$, independent of the state. The [estimation theorem](03-estimation.md) turns this into a sharp sample bound with every preparation charged.
 
 ### The upper bound
 
-Use the Hermitian Pauli-string basis with $`2^{-n}\operatorname{Tr}(PQ)=\delta_{P,Q}`$ for basis elements. Expand $`UPU^\dagger=\sum_Q c_Q Q`$. Unitary conjugation gives $`\sum_Q c_Q^2=1`$. Conditional on $`R`$, the output state on the surviving cells is
+Use the Hermitian Pauli-string basis with $`2^{-n}\mathrm{Tr}(PQ)=\delta_{P,Q}`$ for basis elements. Expand $`UPU^\dagger=\sum_Q c_Q Q`$. Unitary conjugation gives $`\sum_Q c_Q^2=1`$. Conditional on $`R`$, the output state on the surviving cells is
 
 ```math
 2^{-|R|}\bigl(I_R+\theta T_R\bigr),\qquad
-T_R=\sum_{Q:\, \operatorname{supp}(Q)\subseteq R}c_Q Q|_R .
+T_R=\sum_{Q:\, \mathrm{supp}(Q)\subseteq R}c_Q Q|_R .
 ```
 
-At zero, the conditional state is maximally mixed and the symmetric logarithmic derivative is $`T_R`$. Thus its Fisher information is $`2^{-|R|}\operatorname{Tr}(T_R^2)`$. The flagged output is a direct sum with fixed flag weights, so the information summed over flags is
+At zero, the conditional state is maximally mixed and the symmetric logarithmic derivative is $`T_R`$. Thus its Fisher information is $`2^{-|R|}\mathrm{Tr}(T_R^2)`$. The flagged output is a direct sum with fixed flag weights, so the information summed over flags is
 
 ```math
-J(U)=\sum_Q c_Q^2\,w(\operatorname{supp}(Q)).
+J(U)=\sum_Q c_Q^2\,w(\mathrm{supp}(Q)).
 ```
 
-For a coefficient to be nonzero, $`U^\dagger Q U`$ must have nonzero inner product with $`P`$. The pulled-back operator is identity on every cell outside $`B(\operatorname{supp}(Q))`$. If any input cell is missing from that cone, the trace of $`Z`$ on that cell makes the inner product zero. Every weight in the sum is therefore at most $`p_*`$, which gives the converse. This bound already grants an optimal joint measurement on the survivors.
+For a coefficient to be nonzero, $`U^\dagger Q U`$ must have nonzero inner product with $`P`$. The pulled-back operator is identity on every cell outside $`B(\mathrm{supp}(Q))`$. If any input cell is missing from that cone, the trace of $`Z`$ on that cell makes the inner product zero. Every weight in the sum is therefore at most $`p_*`$, which gives the converse. This bound already grants an optimal joint measurement on the survivors.
 
 ### The attaining circuit
 

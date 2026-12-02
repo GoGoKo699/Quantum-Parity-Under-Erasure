@@ -19,13 +19,13 @@ The [milestone map](MILESTONES.md) follows the project argument. The science pag
 
 Watrous assigns a complex Euclidean space to each finite register. Here the input register has $`n`$ cells with a two-dimensional factor each. A new trial receives an independent preparation of the same density operator $`\rho`$. Correlations within a preparation are allowed.
 
-For operators on $`n`$ qubits, use the book's Hilbert–Schmidt inner product divided by the dimension $`2^n`$. The tensor products of $`I,X,Y,Z`$ then have unit norm. The support $`\operatorname{supp}(Q)`$ of a Pauli string $`Q`$ consists of its nonidentity factors. An erased cell is traced out. Every nonidentity single-cell Pauli is traceless, so the contribution of $`Q`$ vanishes unless each site in its support survives.
+For operators on $`n`$ qubits, use the book's Hilbert–Schmidt inner product divided by the dimension $`2^n`$. The tensor products of $`I,X,Y,Z`$ then have unit norm. The support $`\mathrm{supp}(Q)`$ of a Pauli string $`Q`$ consists of its nonidentity factors. An erased cell is traced out. Every nonidentity single-cell Pauli is traceless, so the contribution of $`Q`$ vanishes unless each site in its support survives.
 
 Treat the survivor set $`R`$ as a classical register. Its value selects a block in a direct-sum output. The normalized state of that block comes from tracing out the lost cells after the circuit. Its weight is the probability of the flag, which is common to all input states. The key quantity is $`w(S)=\Pr(S\subseteq R)`$, the probability of retaining every output used in support $`S`$.
 
 ## Two cells and one gate
 
-Let $`m=\operatorname{Tr}(\rho\,Z_1Z_2)`$ be the input parity mean. With independent survival probability $`\eta`$ per cell and direct measurement, the product of both signs has mean $`m`$ on the event that both cells survive. This event has probability $`\eta^2`$.
+Let $`m=\mathrm{Tr}(\rho\,Z_1Z_2)`$ be the input parity mean. With independent survival probability $`\eta`$ per cell and direct measurement, the product of both signs has mean $`m`$ on the event that both cells survive. This event has probability $`\eta^2`$.
 
 Apply a CNOT with cell 1 controlling cell 2. If its unitary is $`U`$, then
 
@@ -42,7 +42,7 @@ Suppose the optional CNOT is followed by two-qubit depolarization with attenuati
 **Calculate the information retained.** Consider the family $`\rho_\theta=2^{-n}(I+\theta P)`$ with $`P=Z^{\otimes n}`$. Its parity mean is $`\theta`$. At $`\theta=0`$, every conditional survivor state is maximally mixed. If the evolved parity has Pauli coefficients $`c_Q`$, project those coefficients to strings on the surviving cells. The quantum Fisher information at the center is the flag average of the surviving squared norms.
 
 ```math
-F_Q(0)=\sum_Q c_Q^2 w\bigl(\operatorname{supp}(Q)\bigr).
+F_Q(0)=\sum_Q c_Q^2 w\bigl(\mathrm{supp}(Q)\bigr).
 ```
 
 The science proof uses the symmetric logarithmic derivative at the center. Its simple form here follows because multiplication by a maximally mixed state is scalar. [Terminal erasure](../science/01-terminal-erasure.md)
