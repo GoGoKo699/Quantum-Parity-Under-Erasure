@@ -41,6 +41,8 @@ Take the output observable $`Z_S`$, the product of one $`Z`$ on each chosen cell
 
 For independent but heterogeneous survival probabilities $`\eta_i`$, the optimization is a weighted set cover with weights $`-\log\eta_i`$ for positive $`\eta_i`$. Under correlated loss, the objective uses the joint survival probabilities. Two patterns with the same per-cell survival rates can give different scores for the same cover.
 
+For example, take four cells and the one-layer schedule with pairs $`(1,2)`$ and $`(3,4)`$. A cover chooses at least one output from each pair. Independent survival with probability one half gives $`p_*=1/4`$. If the survivor set is equally likely to be $`\{1,3\}`$ or $`\{2,4\}`$, the best cover reaches $`p_*=1/2`$. If it is equally likely to be $`\{1,2\}`$ or $`\{3,4\}`$, then $`p_*=0`$. All three laws give the same survival probability for every cell.
+
 ## Optimizing on a line
 
 Let every cell survive independently with probability $`\eta`$ and allow any open-line matching schedule of depth at most $`d`$. At depth zero the smallest cover has size $`n`$. For $`d\ge1`$, each individual cone has size at most $`2d`$. The first reverse layer reaches at most two adjacent cells, and each subsequent layer can extend each end of the interval by at most one. Thus any cover has size at least $`\lceil n/(2d)\rceil`$.
@@ -55,7 +57,7 @@ p_* =
 \end{cases}
 ```
 
-At fixed $`0<\eta<1`$, a fixed depth leaves an exponential sample cost in the string length. For growing $`n`$ and fixed accuracy and confidence, polynomial sample cost holds if and only if the depth is $`\Omega(n/\log n)`$. Depth $`\lceil n/2\rceil`$ suffices to concentrate the whole parity on one cell. With in-circuit noise, further compression can reduce information. The [noisy circuit theorem](02-noisy-circuits.md) gives the exact tradeoff for Pauli-diagonal noise.
+At fixed $`0\lt \eta\lt 1`$, a fixed depth leaves an exponential sample cost in the string length. For growing $`n`$ and fixed accuracy and confidence, polynomial sample cost holds if and only if the depth is $`\Omega(n/\log n)`$. Depth $`\lceil n/2\rceil`$ suffices to concentrate the whole parity on one cell. With in-circuit noise, further compression can reduce information. The [noisy circuit theorem](02-noisy-circuits.md) gives the exact tradeoff for Pauli-diagonal noise.
 
 ## Why the control assumptions matter
 
