@@ -1,0 +1,19 @@
+# Quantum Parity Under Erasure
+
+> Exact limits for estimating a full Pauli parity with shallow coherent preprocessing and input-independent flagged terminal erasure.
+
+## Scientific reading
+
+- [Overview and scope](README.md)
+- [Terminal erasure](science/01-terminal-erasure.md) defines the access model, derives the exact optimal Fisher information, and constructs the CNOT encoder. Look here for the arbitrary-schedule cover and nearest-neighbor depth law.
+- [Noisy circuits](science/02-noisy-circuits.md) handles known Pauli-diagonal maps and proves the maximizing Pauli path theorem. Look here for the comparison between compressing parity and measuring directly.
+- [Estimation](science/03-estimation.md) converts the information optimum into a worst-case copy law, with allowances for adaptive circuit choice and joint post-erasure readout.
+- [Related work](references/RELATED_WORK.md) gives experiment, theory and source relationships.
+
+## Learning and verification
+
+- [Watrous bridge](learning/WATROUS_BRIDGE.md)
+- [30 milestones](learning/MILESTONES.md)
+- [Verifier and finite checks](verification/README.md)
+
+The target is one expectation on arbitrary supplied states. The circuit is limited to the input cells before loss. The flags may correlate across cells, while their law is independent of the input state and choices of gates. The noisy-circuit proof further uses composable Pauli-diagonal maps and independence between erasure flags and in-circuit noise.

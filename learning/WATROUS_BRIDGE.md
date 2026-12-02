@@ -1,0 +1,52 @@
+# From Watrous to parity readout under erasure
+
+A row of qubits encodes a binary sign, the product of their individual $`Z`$ measurement outcomes. Losing even one qubit can make that sign inaccessible. A coherent circuit can move its dependence onto fewer outputs before loss. The problem is to choose where to put the sign and how many noisy gates it is worth using.
+
+## Reading route
+
+The educational anchor is John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. The links below point to the author's standard-layout chapter manuscripts. [Author's book page](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+| Foundation | Reading | Use in this project |
+|---|---|---|
+| Tensor products, partial trace, and operator inner products | [Chapter 1, §1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf) | Tensor Pauli coordinates, norm preservation under conjugation, and reductions to surviving cells |
+| States, channels, and measurements | [Chapter 2, §§2.1–2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | The unknown state, a known circuit followed by a flagged channel, and readout probabilities |
+| Discrimination and fidelity | [Chapter 3, §§3.1–3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | Two nearby parity means as a test, and the amount of evidence a record can retain |
+| Mixed-unitary channels | [Chapter 4, §4.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.4.pdf) | Pauli mixtures and depolarization with known attenuation |
+
+The [milestone map](MILESTONES.md) follows the project argument. The science pages derive the geometric limit, the noisy-circuit optimum, and the statistical guarantee.
+
+## Registers, coordinates, and flags
+
+Watrous assigns a complex Euclidean space to each finite register. Here the input register has $`n`$ cells with a two-dimensional factor each. A new trial receives an independent preparation of the same density operator $`\rho`$. Correlations within a preparation are allowed.
+
+For operators on $`n`$ qubits, use the book's Hilbert–Schmidt inner product divided by the dimension $`2^n`$. The tensor products of $`I,X,Y,Z`$ then have unit norm. The support $`\mathrm{supp}(Q)`$ of a Pauli string $`Q`$ consists of its nonidentity factors. An erased cell is traced out. Every nonidentity single-cell Pauli is traceless, so the contribution of $`Q`$ vanishes unless each site in its support survives.
+
+Treat the survivor set $`R`$ as a classical register. Its value selects a block in a direct-sum output. The normalized state of that block comes from tracing out the lost cells after the circuit. Its weight is the probability of the flag, which is common to all input states. The key quantity is $`w(S)=\Pr(S\subseteq R)`$, the probability of retaining every output used in support $`S`$.
+
+## Two cells and one gate
+
+Let $`m=\mathrm{Tr}(\rho\,Z_1Z_2)`$ be the input parity mean. With independent survival probability $`\eta`$ per cell and direct measurement, the product of both signs has mean $`m`$ on the event that both cells survive. This event has probability $`\eta^2`$.
+
+Apply a CNOT with cell 1 controlling cell 2. If its unitary is $`U`$, then
+
+```math
+U^\dagger (I\otimes Z) U = Z\otimes Z.
+```
+
+Measuring $`Z`$ on the target after the gate gives the desired mean for any input. Only the target must survive, with probability $`\eta`$. Score $`Y/\eta`$ when it survives, where $`Y\in\{-1,1\}`$ is the measured sign, and zero otherwise. The score has mean $`m`$ and second moment $`1/\eta`$. Every preparation counts toward the shot budget.
+
+Suppose the optional CNOT is followed by two-qubit depolarization with attenuation $`\lambda`$ on every nonidentity two-qubit Pauli. The target sign then has mean $`\lambda m`$ conditional on survival. For $`\lambda\ne 0`$, score $`Y/(\eta\lambda)`$ when it survives. The second moment is now $`1/(\eta\lambda^2)`$. Direct readout has second moment $`1/\eta^2`$, giving the threshold $`\lambda^2=\eta`$ between the two choices under this noise model. [Noisy circuits and the line law](../science/02-noisy-circuits.md)
+
+## From the example to the proof
+
+**Calculate the information retained.** Consider the family $`\rho_\theta=2^{-n}(I+\theta P)`$ with $`P=Z^{\otimes n}`$. Its parity mean is $`\theta`$. At $`\theta=0`$, every conditional survivor state is maximally mixed. If the evolved parity has Pauli coefficients $`c_Q`$, project those coefficients to strings on the surviving cells. The quantum Fisher information at the center is the flag average of the surviving squared norms.
+
+```math
+F_Q(0)=\sum_Q c_Q^2 w\bigl(\mathrm{supp}(Q)\bigr).
+```
+
+The science proof uses the symmetric logarithmic derivative at the center. Its simple form here follows because multiplication by a maximally mixed state is scalar. [Terminal erasure](../science/01-terminal-erasure.md)
+
+**Find the best circuit.** A Pauli contribution can have a nonzero coefficient only when the backward cones from its support cover the original row. The norm bound gives the largest feasible survival weight as an upper bound. Propagating an output string backward through CNOTs realizes the whole input parity from any feasible cover. With interleaved Pauli-diagonal noise, the proof tracks a sequence of Pauli labels through the circuit. Each gate preserves the identity and traceless sectors on its pair. Backward maximization within those sectors bounds general unitary mixing, and matching Clifford transitions attain the resulting path weight. [Terminal erasure](../science/01-terminal-erasure.md) · [Noisy circuits](../science/02-noisy-circuits.md)
+
+**Translate information into preparations.** For two choices of $`\theta`$ with opposite small means, the conditional output states commute within each flag because they are linear functions of the same perturbation operator. Their distinguishability scales with the same weighted squared signal. Using this pair for a testing lower bound and calibrating a parity-sign score for arbitrary inputs yields matching sample orders. [Estimation](../science/03-estimation.md)
