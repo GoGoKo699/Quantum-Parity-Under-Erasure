@@ -1,6 +1,6 @@
 # Parity readout learning map
 
-The twelve background milestones connect quantum states and Pauli coordinates to measurement after loss. The eighteen research milestones track the two directions of the argument. The upper bound follows the signal through allowed gates, and the construction turns that same geometric and noise accounting into a circuit and estimator. The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook foundations and gives a two-cell example.
+The twelve background milestones connect quantum states and Pauli coordinates to measurement after loss. The eighteen research milestones track the two directions of the argument. The upper bound follows the signal through allowed gates, and the construction turns that same geometric and noise accounting into a circuit and estimator. The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook foundations, gives a two-cell example, and connects them to the weak-sign endpoint problem.
 
 ## Background and preliminaries
 
@@ -120,9 +120,9 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Dependencies.** M02, M04, M08.
 
-**Connection.** A maximally mixed central state makes the surviving block information directly calculable.
+**Connection.** A maximally mixed central state makes the surviving block information directly calculable. For the fresh-probe sign ensemble, derive the product central state and the full-string derivative separately. Express them in the single-cell excitation basis.
 
-**Read.** [Terminal erasure](../science/01-terminal-erasure.md) and [Watrous §§1.1, 2.1](WATROUS_BRIDGE.md#reading-route).
+**Read.** [Terminal erasure](../science/01-terminal-erasure.md), [weak sign parity](../science/04-weak-parity-endpoint.md), and [Watrous §§1.1, 2.1](WATROUS_BRIDGE.md#reading-route).
 
 ### M11 Pauli-diagonal noise
 
@@ -278,9 +278,9 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Dependencies.** M16, M21, M22.
 
-**Connection.** The single Pauli path both attains the information bound and provides a measurement rule for arbitrary states.
+**Connection.** The single Pauli path both attains the information bound and provides a measurement rule for arbitrary states. For signed probes, pull back the three endpoint Pauli operators and recover the matched Clifford information. Compare it with the binary probabilities of the non-Clifford sweep.
 
-**Read.** [Noisy circuits](../science/02-noisy-circuits.md).
+**Read.** [Noisy circuits](../science/02-noisy-circuits.md) and [weak sign parity](../science/04-weak-parity-endpoint.md).
 
 ### M24 The depolarization threshold
 
@@ -350,9 +350,9 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Dependencies.** M12, M17, M23, M25.
 
-**Connection.** The example gives a concrete test for whether a hardware proposal uses the terminal-erasure model or a more powerful interface.
+**Connection.** The example gives a concrete test for whether a hardware proposal uses the terminal-erasure model or a more powerful interface. For the five-cell weak-sign experiment, trace which gates can influence the surviving endpoint in four pair layers. Connect the vacuum and single-excitation probabilities to the endpoint Fisher bound.
 
-**Read.** [Terminal erasure](../science/01-terminal-erasure.md).
+**Read.** [Terminal erasure](../science/01-terminal-erasure.md) and [weak sign parity](../science/04-weak-parity-endpoint.md).
 
 ### M30 One measurement design rule
 
@@ -362,6 +362,6 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Dependencies.** M17–M29.
 
-**Connection.** Connect the optimal information, the constructive measurement, and its lower bound on copies within a single accounting of physical resources.
+**Connection.** Connect the optimal information, the constructive measurement, and its lower bound on copies within a single accounting of physical resources. For weak sign parity, form a table of information per attempted block for the fixed non-Clifford sweep, matched Clifford circuit, and full-system measurement. Identify which readout restriction changes the weak-angle order on five cells.
 
-**Read.** [Estimation](../science/03-estimation.md).
+**Read.** [Estimation](../science/03-estimation.md) and [weak sign parity](../science/04-weak-parity-endpoint.md).
