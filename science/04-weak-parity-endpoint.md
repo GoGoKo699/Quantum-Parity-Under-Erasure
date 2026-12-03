@@ -11,10 +11,10 @@ Prepare $`|+\rangle^{\otimes k}`$ and apply $`\exp(-is_j\theta Z/2)`$ to probe $
 Use the history basis $`|0\rangle=|+\rangle`$, $`|1\rangle=|-\rangle`$. Write $`b=\sin^2(\theta/2)`$, $`a=1-b`$, and $`t=\tfrac12\sin\theta`$. With $`u=ab=t^2`$, the averaged input family is
 
 ```math
-\rho_\lambda=\operatorname{diag}(a,b)^{\otimes k}+\lambda(-t)^kY^{\otimes k},
+\rho_\lambda=\mathrm{diag}(a,b)^{\otimes k}+\lambda(-t)^kY^{\otimes k},
 ```
 
-where $`X,Y,Z`$ below are the usual matrices in the history basis. Indeed the single-site state in that basis is $`\operatorname{diag}(a,b)-s_jtY`$. Averaging over signs removes every partial parity term.
+where $`X,Y,Z`$ below are the usual matrices in the history basis. Indeed the single-site state in that basis is $`\mathrm{diag}(a,b)-s_jtY`$. Averaging over signs removes every partial parity term.
 
 Apply disjoint nearest-neighbor pair gates in each layer, with local gates available. After preprocessing, trace out all cells except site 1. This erasure is independent of the signs. There is no extra quantum system, reset, intermediate measurement, or retained syndrome record. The observer may measure the endpoint by any POVM. The benchmark records all outcomes per attempt.
 
@@ -33,7 +33,7 @@ For three cells put $`K`$ on edge $`(2,3)`$. For five cells use three successive
 P_{12}=|11\rangle\langle11|+|\psi_+\rangle\langle\psi_+|.
 ```
 
-Before that gate the baseline on sites 1 and 2 is $`\operatorname{diag}(a,b)^{\otimes2}`$. Each of the $`k-2`$ Clifford gates gives one minus sign and introduces an identity whose trace contributes a factor of 2. The resulting parity derivative is $`(\sin^k\theta/4)Y\otimes Y`$. Thus outcome 1 has probability $`b^2+ab=b`$ at zero and derivative $`\sin^k\theta/4`$, since $`\operatorname{Tr}(P_{12}Y\otimes Y)=1`$. The Fisher information of the two-outcome distribution is
+Before that gate the baseline on sites 1 and 2 is $`\mathrm{diag}(a,b)^{\otimes2}`$. Each of the $`k-2`$ Clifford gates gives one minus sign and introduces an identity whose trace contributes a factor of 2. The resulting parity derivative is $`(\sin^k\theta/4)Y\otimes Y`$. Thus outcome 1 has probability $`b^2+ab=b`$ at zero and derivative $`\sin^k\theta/4`$, since $`\mathrm{Tr}(P_{12}Y\otimes Y)=1`$. The Fisher information of the two-outcome distribution is
 
 ```math
 \frac{(\sin^k\theta/4)^2}{b(1-b)}=\frac{\sin^{2k-2}\theta}{4}.
@@ -47,7 +47,7 @@ Write the part acting before every remaining left-only gate as $`V=D_{34}(A_{23}
 
 ### A uniform rank bound from low-weight histories
 
-For a history $`x\in\{0,1\}^5`$, let $`\sigma_x=\operatorname{Tr}_{45}(V|x\rangle\langle x|V^\dagger)`$. Sum the vacuum and all five single-excitation histories to form
+For a history $`x\in\{0,1\}^5`$, let $`\sigma_x=\mathrm{Tr}_{45}(V|x\rangle\langle x|V^\dagger)`$. Sum the vacuum and all five single-excitation histories to form
 
 ```math
 R=\sum_{|x|\le1}\sigma_x
@@ -66,14 +66,16 @@ The site-4 marginal of $`b_0`$ must now be pure, say $`|\beta\rangle`$. A full-r
 
 The third largest eigenvalue of $`M`$ is strictly positive for every choice of $`A,B,D`$. By continuity and compactness of the three two-qubit unitary groups, it has a strictly positive uniform lower bound. The top eigenvalue of $`N`$ is at least $`1/4`$. Therefore there is a rank-four projector $`\Pi`$, block diagonal in site 1, with $`R\succeq c\Pi`$ for a universal $`c>0`$. Take three eigenvectors from $`M`$ and one from $`N`$.
 
-The reduced tangent apart from its prefactor is $`T=\operatorname{Tr}_{45}(VY^{\otimes5}V^\dagger)`$. It is off-diagonal on site 1, since $`V`$ leaves that site alone. Consequently $`\operatorname{Tr}[(I-\Pi)T]=0`$. With $`L_P=\operatorname{Tr}(PR)`$, the equal ranks of $`P`$ and $`I-\Pi`$ give
+The reduced tangent apart from its prefactor is $`T=\mathrm{Tr}_{45}(VY^{\otimes5}V^\dagger)`$. It is off-diagonal on site 1, since $`V`$ leaves that site alone. Consequently $`\mathrm{Tr}[(I-\Pi)T]=0`$. With $`L_P=\mathrm{Tr}(PR)`$, the equal ranks of $`P`$ and $`I-\Pi`$ give
 
 ```math
-\|P-(I-\Pi)\|_2^2=2\operatorname{Tr}(P\Pi)\le \frac{2L_P}{c},\qquad
-|\operatorname{Tr}(PT)|^2\le \frac{2\|T\|_2^2}{c}L_P.
+\begin{aligned}
+\|P-(I-\Pi)\|_2^2&=2\mathrm{Tr}(P\Pi)\le \frac{2L_P}{c},\\
+|\mathrm{Tr}(PT)|^2&\le \frac{2\|T\|_2^2}{c}L_P.
+\end{aligned}
 ```
 
-Here the norm is Hilbert–Schmidt, and $`\|T\|_2`$ is uniformly bounded. The event probability $`p`$ at zero is at least $`a^4bL_P`$ because each vacuum or single-excitation history has probability at least $`a^4b`$. Relabel the event so $`p\le1/2`$. Its derivative is $`(-t)^5\operatorname{Tr}(PT)`$ and its information is at most a constant times $`t^{10}/(a^4 b)=O(\theta^8)`$. If $`L_P=0`$, the tangent vanishes. The symmetric logarithmic derivative of the full-rank endpoint state has a two-outcome projective measurement, so this proves the upper bound for every endpoint POVM. The constant is uniform over the gates and readout. In particular the bound still holds if these depend on the known $`\theta`$.
+Here the norm is Hilbert–Schmidt, and $`\|T\|_2`$ is uniformly bounded. The event probability $`p`$ at zero is at least $`a^4bL_P`$ because each vacuum or single-excitation history has probability at least $`a^4b`$. Relabel the event so $`p\le1/2`$. Its derivative is $`(-t)^5\mathrm{Tr}(PT)`$ and its information is at most a constant times $`t^{10}/(a^4 b)=O(\theta^8)`$. If $`L_P=0`$, the tangent vanishes. The symmetric logarithmic derivative of the full-rank endpoint state has a two-outcome projective measurement, so this proves the upper bound for every endpoint POVM. The constant is uniform over the gates and readout. In particular the bound still holds if these depend on the known $`\theta`$.
 
 ## Matched comparisons
 
@@ -82,10 +84,12 @@ Here the norm is Hilbert–Schmidt, and $`\|T\|_2`$ is uniformly bounded. The ev
 **Unrestricted readout.** The tangent pairs each history with its complement, as in the parity measurement of [Bennett, Mor and Smolin](https://doi.org/10.1103/PhysRevA.54.2675), which was analyzed there for mutual information. For a pair with weights $`w,k-w`$, read its two equal-amplitude superpositions with the phase of the $`Y^{\otimes k}`$ matrix element. Their individual probabilities at zero are $`(a^{k-w}b^w+a^wb^{k-w})/2`$ and their derivatives have magnitude $`t^k`$. This measurement diagonalizes the symmetric logarithmic derivative inside each pair, so it is optimal. In particular,
 
 ```math
-J_k=4t^{2k}\sum_{w=0}^{(k-1)/2}
- \frac{\binom{k}{w}}{a^{k-w}b^w+a^wb^{k-w}},\qquad
-J_3=12u^2+\frac{4u^3}{1-3u},\qquad
-J_5=40u^3+\frac{20u^4}{1-3u}+\frac{4u^5}{1-5u+5u^2}.
+\begin{aligned}
+J_k&=4t^{2k}\sum_{w=0}^{(k-1)/2}
+ \frac{\binom{k}{w}}{a^{k-w}b^w+a^wb^{k-w}},\\
+J_3&=12u^2+\frac{4u^3}{1-3u},\\
+J_5&=40u^3+\frac{20u^4}{1-3u}+\frac{4u^5}{1-5u+5u^2}.
+\end{aligned}
 ```
 
 **Attempted blocks.** Both outcomes from every endpoint attempt enter the information calculation. For separate independent blocks at a fixed nonzero bias magnitude and fixed error probability, the five-cell numbers of attempts scale as $`\Theta(\theta^{-8})`$ with general depth-four gates, $`\Theta(\theta^{-10})`$ with matched Clifford gates, and $`\Theta(\theta^{-6})`$ with unrestricted readout. To see the connection to a fixed bias, write each outcome distribution as $`p_i\pm\mu d_i`$. Its squared Hellinger difference without a factor of one half is between $`\mu^2\sum_i d_i^2/p_i`$ and $`2\mu^2\sum_i d_i^2/p_i`$, by rationalizing each square-root difference. The classical affinity multiplies over independent repetitions. Each block costs five physical slots. The theorem specifies the optimal exponent at this depth, and the displayed circuit supplies an explicit attainable coefficient.
