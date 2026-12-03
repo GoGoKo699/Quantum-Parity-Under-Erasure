@@ -14,11 +14,23 @@ Here $`R`$ is the set of surviving cells and $`B(S)`$ is the union of the backwa
 
 When noise is Pauli-diagonal between layers, the optimum is the best single Pauli path, weighted by its squared attenuation and terminal survival. A Clifford circuit attains it. On the line, suppose every applied two-qubit gate has depolarizing shrinkage $`\lambda`$ on traceless operators and idle cells are noiseless. Compress fully to the smallest cover when $`\lambda^2\gt\eta`$ and use direct readout when $`\lambda^2\lt\eta`$. At equality, every achievable final support size gives the same optimum.
 
+## Weak sign parity at one endpoint
+
+The [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory) companion starts with fresh $`|+\rangle`$ probes and applies a signed $`Z`$ rotation of known magnitude $`\theta`$ at each cell. The parameter is the bias of the product of the signs. After nearest-neighbor gates, an input-independent erasure leaves only one endpoint. That endpoint supplies the sole measurement record on every attempted block.
+
+| Line and pair layers | Fixed non-Clifford sweep | Matched Clifford optimum | Unrestricted joint readout near $`\theta=0`$ |
+| --- | --- | --- | --- |
+| Three cells, two layers | $`\sin^4\theta/4`$ | $`\sin^6\theta`$ | $`(3/4)\theta^4+O(\theta^6)`$ |
+| Five cells, four layers | $`\sin^8\theta/4`$ | $`\sin^{10}\theta`$ | $`(5/8)\theta^6+O(\theta^8)`$ |
+
+These are Fisher informations per attempted block at zero parity bias. On five cells the four-layer endpoint optimum is $`\Theta(\theta^8)`$. The circuit improves the Clifford order, and the converse shows a two-power loss against joint readout. The [weak-parity proof](science/04-weak-parity-endpoint.md) gives the circuits, converse and full-system calculation.
+
 ## Read the science
 
 - [Terminal erasure](science/01-terminal-erasure.md) proves the light-cone cover theorem and builds the matching CNOT circuit.
 - [Noisy circuits](science/02-noisy-circuits.md) proves the Pauli-path optimum and identifies when gate noise makes compression costly.
 - [Estimation](science/03-estimation.md) derives the uniform copy law and explains why joint survivor readout cannot improve it.
+- [Weak sign parity at one endpoint](science/04-weak-parity-endpoint.md) gives the two- and four-layer circuits and proves the four-layer five-cell endpoint exponent.
 - [Related work](references/RELATED_WORK.md) connects the model with atom-loss readout, shallow shadows and Pauli-path methods.
 
 ## Learn the project
@@ -27,11 +39,11 @@ Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md) for partial trace, c
 
 ## Reproduce the finite checks
 
-With Python and NumPy installed, run `python3 verification/check_frontier.py`. The [verification guide](verification/README.md) lists the exhaustive support and noisy channel comparisons and their expected outputs.
+With Python and NumPy installed, run `python3 verification/check_frontier.py` and `python3 verification/verify_endpoint_parity.py`. The [verification guide](verification/README.md) describes the support, noise, and endpoint Fisher information checks.
 
 ## Scope
 
-The result concerns estimating the expectation of one specified Pauli parity from consumed input copies. Loss flags are input-independent and revealed at the end of preprocessing. In-circuit noise is modeled separately on the encoded register as a composition of known Pauli-diagonal maps. Reliable early measurements, reset, spare qubits, and loss during gates change the available controls or the channel.
+The cover and noise results concern estimating the expectation of one specified Pauli parity from consumed input copies. The weak-sign result concerns the specified fresh-probe ensemble and a known rotation angle. Loss flags are input-independent and revealed at the end of preprocessing. In-circuit noise is modeled separately on the encoded register as a composition of known Pauli-diagonal maps. Reliable early measurements, reset, spare qubits, and loss during gates change the available controls or the channel.
 
 ## Purpose and contact
 

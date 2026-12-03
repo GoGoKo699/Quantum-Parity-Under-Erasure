@@ -13,7 +13,7 @@ The educational anchor is John Watrous, *The Theory of Quantum Information*, Cam
 | Discrimination and fidelity | [Chapter 3, §§3.1–3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | Two nearby parity means as a test, and the amount of evidence a record can retain |
 | Mixed-unitary channels | [Chapter 4, §4.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.4.pdf) | Pauli mixtures and depolarization with known attenuation |
 
-The [milestone map](MILESTONES.md) follows the project argument. The science pages derive the geometric limit, the noisy-circuit optimum, and the statistical guarantee.
+The [milestone map](MILESTONES.md) follows the project argument. The science pages derive the geometric limit, the noisy-circuit optimum, the statistical guarantee, and the weak-sign endpoint bound.
 
 ## Registers, coordinates, and flags
 
@@ -50,3 +50,11 @@ The science proof uses the symmetric logarithmic derivative at the center. Its s
 **Find the best circuit.** A Pauli contribution can have a nonzero coefficient only when the backward cones from its support cover the original row. The norm bound gives the largest feasible survival weight as an upper bound. Propagating an output string backward through CNOTs realizes the whole input parity from any feasible cover. With interleaved Pauli-diagonal noise, the proof tracks a sequence of Pauli labels through the circuit. Each gate preserves the identity and traceless sectors on its pair. Backward maximization within those sectors bounds general unitary mixing, and matching Clifford transitions attain the resulting path weight. [Terminal erasure](../science/01-terminal-erasure.md) · [Noisy circuits](../science/02-noisy-circuits.md)
 
 **Translate information into preparations.** For two choices of $`\theta`$ with opposite small means, the conditional output states commute within each flag because they are linear functions of the same perturbation operator. Their distinguishability scales with the same weighted squared signal. Using this pair for a testing lower bound and calibrating a parity-sign score for arbitrary inputs yields matching sample orders. [Estimation](../science/03-estimation.md)
+
+## Fresh probes and a weak parity signal
+
+Prepare each cell in $`|+\rangle`$ and rotate it around $`Z`$ by $`s_j\theta`$, with the sign product having mean $`\lambda`$ under the parity-tilted uniform sign law. At $`\lambda=0`$, each cell has state $`(I+\cos\theta\,X)/2`$. The derivative with respect to $`\lambda`$ is the full string $`(\tfrac12\sin\theta)^kY^{\otimes k}`$ in the physical Pauli basis. Work in the single-cell $`X`$ basis to see that this derivative couples bit strings to their complements.
+
+Use the measurement formalism in Watrous §2.3 to write the Fisher information of a binary endpoint record as $`(\partial_\lambda p)^2/[p(1-p)]`$. A rare outcome can improve the weak-angle order because its probability appears in the denominator. The non-Clifford sweeps use this mechanism. For the unrestricted measurement, resolve complementary pairs and read their two phase-aligned superpositions. The symmetric logarithmic derivative uses a different baseline probability for each pair.
+
+Pull the rare-outcome projector back through the circuit, using the same adjoint-channel idea as in the CNOT example. Its overlap with the vacuum and single-excitation inputs controls how rare that outcome can be. The five-cell depth bound combines that condition with the available pair gates. The [weak-parity proof](../science/04-weak-parity-endpoint.md) gives both the depth converse and the matching exponent. [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory)
