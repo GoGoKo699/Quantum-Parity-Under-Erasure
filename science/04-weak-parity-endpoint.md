@@ -6,7 +6,7 @@ This result uses the fresh-probe sign source and complementary histories of [Tem
 
 ## Sign source and resource
 
-Prepare $`|+\rangle^{\otimes k}`$ and apply $`\exp(-is_j\theta Z/2)`$ to probe $`j`$. The signs have law $`2^{-k}(1+\lambda\prod_j s_j)`$ with $`|\lambda|\le1`$. The parameter estimated is the parity bias $`\lambda`$. The known angle satisfies $`0<\theta<\pi/2`$, and all Fisher information below is evaluated at $`\lambda=0`$. Each attempt uses $`k`$ probes and signed rotations.
+Prepare $`|+\rangle^{\otimes k}`$ and apply $`\exp(-is_j\theta Z/2)`$ to probe $`j`$. The signs have law $`2^{-k}(1+\lambda\prod_j s_j)`$ with $`|\lambda|\le1`$. The parameter estimated is the parity bias $`\lambda`$. The known angle satisfies $`0\lt\theta\lt\pi/2`$, and all Fisher information below is evaluated at $`\lambda=0`$. Each attempt uses $`k`$ probes and signed rotations.
 
 Use the history basis $`|0\rangle=|+\rangle`$, $`|1\rangle=|-\rangle`$. Write $`b=\sin^2(\theta/2)`$, $`a=1-b`$, and $`t=\tfrac12\sin\theta`$. With $`u=ab=t^2`$, the averaged input family is
 

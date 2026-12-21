@@ -14,6 +14,21 @@ Here $`R`$ is the set of surviving cells and $`B(S)`$ is the union of the backwa
 
 When noise is Pauli-diagonal between layers, the optimum is the best single Pauli path, weighted by its squared attenuation and terminal survival. A Clifford circuit attains it. On the line, suppose every applied two-qubit gate has depolarizing shrinkage $`\lambda`$ on traceless operators and idle cells are noiseless. Compress fully to the smallest cover when $`\lambda^2\gt\eta`$ and use direct readout when $`\lambda^2\lt\eta`$. At equality, every achievable final support size gives the same optimum.
 
+## Imperfect loss records
+
+When erased output cells are replaced by unmarked maximally mixed qubits, the receiver may have only a calibrated classical report or a nonorthogonal quantum record of their locations. For a potential parity support $`S`$, let $`\tau=\sum_R\pi_R\sigma_R`$ be the average record and $`A_S=\sum_{R\supseteq S}\pi_R\sigma_R`$ the substate for survival of all its cells. Define $`L_S`$ by $`(\tau L_S+L_S\tau)/2=A_S`$ on the support of $`\tau`$. The same exact cover and noisy Pauli-path optimization holds, with terminal weight $`w(S)=\mathrm{Tr}(A_{S}L_{S})`$. Measuring the parity and the record observable gives an unbiased estimator for every input; the matching minimax copy cost allows arbitrary collective terminal measurements.
+
+For classical reports, $`w(S)=\mathbb E[\Pr(S\subseteq R\mid Y)^2]`$. Perfect flags recover the survival probability; no flags give its square. With independent noncommuting quantum records there is a qualitatively different resource tradeoff.
+
+| Terminal record on an independently surviving support of size $`m`$ | Information weight |
+| --- | --- |
+| Perfect survival flags | $`\eta^m`$ |
+| No report | $`\eta^{2m}`$ |
+| Separate adaptive record measurements | $`w_1^m`$ |
+| Collective measurement of noncommuting records | $`w_m=\Theta(\kappa^m/\sqrt m)`$ |
+
+The last law is for a fixed positive survival rate and fixed finite-dimensional record states, with $`\kappa\gt w_1`$. For survival rate one half and record states $`|0\rangle`$ (survived) and $`|+\rangle`$ (lost), $`w_1=3/8`$, $`w_2=7/48`$ and $`\kappa=(1+1/\sqrt2)/4`$. A streaming symmetric-sector receiver for these pure records needs only logarithmic retained coherent width. With noisy gates of squared retention $`2/5`$, separate record readout favors maximal parity compression, while collective readout without gates already reaches the best exponential information rate. All attempts and the supplied quantum records count. These are results for the unmarked replacement interface, not for loss that is independently visible or for noisy gates in the record receiver.
+
 ## Weak sign parity at one endpoint
 
 The [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory) companion starts with fresh $`|+\rangle`$ probes and applies a signed $`Z`$ rotation of known magnitude $`\theta`$ at each cell. The parameter is the bias of the product of the signs. After nearest-neighbor gates, an input-independent erasure leaves only one endpoint. That endpoint supplies the sole measurement record on every attempted block.
@@ -31,6 +46,8 @@ These are Fisher informations per attempted block at zero parity bias. On five c
 - [Noisy circuits](science/02-noisy-circuits.md) proves the Pauli-path optimum and identifies when gate noise makes compression costly.
 - [Estimation](science/03-estimation.md) derives the uniform copy law and explains why joint survivor readout cannot improve it.
 - [Weak sign parity at one endpoint](science/04-weak-parity-endpoint.md) gives the two- and four-layer circuits and proves the four-layer five-cell endpoint exponent.
+- [Imperfect erasure records](science/05-imperfect-erasure-records.md) gives the exact cover and noisy-path law with classical or quantum records and the matching finite-confidence estimation bound.
+- [Collective record readout](science/06-collective-record-readout.md) establishes the sharp independent-record law, the streaming receiver and its gate-scheduling consequence.
 - [Related work](references/RELATED_WORK.md) connects the model with atom-loss readout, shallow shadows and Pauli-path methods.
 
 ## Learn the project
@@ -39,11 +56,11 @@ Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md) for partial trace, c
 
 ## Reproduce the finite checks
 
-With Python and NumPy installed, run `python3 verification/check_frontier.py` and `python3 verification/verify_endpoint_parity.py`. The [verification guide](verification/README.md) describes the support, noise, and endpoint Fisher information checks.
+With Python and NumPy installed, run `python3 verification/check_frontier.py`, `python3 verification/verify_endpoint_parity.py`, and `python3 verification/check_imperfect_flags.py`. The [verification guide](verification/README.md) describes the support, noise, endpoint Fisher information, and imperfect-record checks.
 
 ## Scope
 
-The cover and noise results concern estimating the expectation of one specified Pauli parity from consumed input copies. The weak-sign result concerns the specified fresh-probe ensemble and a known rotation angle. Loss flags are input-independent and revealed at the end of preprocessing. In-circuit noise is modeled separately on the encoded register as a composition of known Pauli-diagonal maps. Reliable early measurements, reset, spare qubits, and loss during gates change the available controls or the channel.
+The cover and noise results concern estimating the expectation of one specified Pauli parity from consumed input copies. The weak-sign result concerns the specified fresh-probe ensemble and a known rotation angle. The original perfect flags are input-independent and revealed at the end of preprocessing. The imperfect-record extension instead supplies unmarked maximally mixed replacements and a calibrated, possibly quantum, survivor-dependent record with independent data and flag states conditional on the survivor set. In-circuit noise is modeled separately on the encoded register as a composition of known Pauli-diagonal maps. Reliable early measurements, reset, spare qubits, and loss during gates change the available controls or the channel.
 
 ## Purpose and contact
 
