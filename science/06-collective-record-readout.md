@@ -114,15 +114,19 @@ u_k=\sqrt{\binom{m}{k}}s_+^{m-k}s_-^k,
 
 There are only $`m+1`$ Dicke basis states. The following receiver implements the symmetric projection and its measurement without storing all $`m`$ record qubits.
 
-1. Receive the records on the predetermined output support one at a time. Store the symmetric register of the first $`j`$ records in its Dicke basis, using at most $`j+1`$ levels.
-2. Combine the next record with the register. For the weight-$`k`$ sector, project onto the combination
+**First.** Receive the records on the predetermined output support one at a time. Store the symmetric register of the first $`j`$ records in its Dicke basis, using at most $`j+1`$ levels.
+
+**Next.** Combine the next record with the register. For the weight-$`k`$ sector, project onto the combination
+
 ```math
 |D_k^{j+1}\rangle=
 \sqrt{\frac{j+1-k}{j+1}}|D_k^j\rangle|0\rangle
 +\sqrt{\frac{k}{j+1}}|D_{k-1}^j\rangle|1\rangle .
 ```
-   Omit the absent term at either endpoint. The orthogonal vector within the two-dimensional sector is the lower-spin branch. These rotations give one accept/reject test without resolving $`k`$ in the accepted branch. On acceptance retain the new Dicke label coherently; on rejection score zero.
-3. On final acceptance measure the explicit $`(m+1)\times(m+1)`$ matrix $`L_m`$ in its eigenbasis. Multiply its eigenvalue by the data parity and normalize as in the [all-state score](05-imperfect-erasure-records.md#an-attaining-all-state-measurement).
+
+Omit the absent term at either endpoint. The orthogonal vector within the two-dimensional sector is the lower-spin branch. These rotations give one accept/reject test without resolving $`k`$ in the accepted branch. On acceptance retain the new Dicke label coherently; on rejection score zero.
+
+**Finally.** On final acceptance measure the explicit $`(m+1)\times(m+1)`$ matrix $`L_m`$ in its eigenbasis. Multiply its eigenvalue by the data parity and normalize as in the [all-state score](05-imperfect-erasure-records.md#an-attaining-all-state-measurement).
 
 The full symmetric projection is a nested subprojection of every earlier prefix projection tensored with identities on later qubits. Therefore sequential maximally symmetric tests implement exactly the final symmetric projector on the accepted branch. On the other branches $`L_m`$ is zero. Every attempted trial counts, including early rejections.
 
