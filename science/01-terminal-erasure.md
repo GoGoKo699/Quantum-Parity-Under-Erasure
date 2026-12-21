@@ -62,3 +62,5 @@ At fixed $`0\lt \eta\lt 1`$, a fixed depth leaves an exponential sample cost in 
 ## Why the control assumptions matter
 
 A reliable, retained pre-loss measurement of every $`Z`$ would already give the full parity. Reset also changes the bound, even with no retained intermediate record. For two cells, first compute parity into one cell with a CNOT, reset the other to zero, and copy the stored bit into it with a second CNOT. With independent loss, either survivor can supply the parity, and the reveal probability is $`1-(1-\eta)^2`$. With unitary-only preprocessing, the optimum is $`\eta`$ for the same two-cell case. These are different physical access models. For loss occurring inside gates or depending on the encoded state, the terminal partial-trace expression requires a different channel model.
+
+If replacements have no visible marker and only a noisy location record is supplied, the survival probability is no longer the correct information weight. The [imperfect-record theorem](05-imperfect-erasure-records.md) gives the replacement weight, reducing to the result on this page for perfect flags.

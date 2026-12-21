@@ -50,3 +50,5 @@ An estimator with the stated accuracy and confidence yields a sign decision with
 ## Zero information
 
 At $`p_*=0`$ the sum of squared flagged operators is zero for every allowed circuit. Each $`B_R`$ with $`\pi_R\gt 0`$ vanishes, so the entire hard family has identical flagged outputs. The same identity holds under the stated classical adaptations and collective readout. Parity is then unidentifiable at any copy count in the stated accuracy and confidence range.
+
+With imperfect quantum records, the hard output states can fail to commute. The [imperfect-record estimation theorem](05-imperfect-erasure-records.md#finite-confidence-copy-law) uses root fidelity to recover the same minimax copy order with the updated information weight; it does not assume commutation.

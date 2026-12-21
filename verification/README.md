@@ -6,6 +6,7 @@ Run the checks from the repository root with Python 3.10 or later and NumPy. The
 python -m pip install numpy
 python verification/check_frontier.py
 python verification/verify_endpoint_parity.py
+python verification/check_imperfect_flags.py
 ```
 
 - **Terminal erasure.** For every matching schedule on paths of one to six cells and depth zero to three, enumerate the reachable Pauli supports in forward time. Compare them with the sets whose backward cones cover the path. The smallest support over all schedules agrees with the [line formula](../science/01-terminal-erasure.md).
@@ -27,3 +28,18 @@ Absolute parity-score bias in the direct simulation: 4.44e-16
 ## Weak sign parity at one endpoint
 
 The [endpoint verifier](verify_endpoint_parity.py) checks the fixed non-Clifford sweep on three and five cells against the matched Clifford circuits and unrestricted joint readout. Its Fisher information is for one attempted block at zero parity bias. The exact sweep values are $`\sin^4\theta/4`$ and $`\sin^8\theta/4`$. The five-cell Clifford value is $`\sin^{10}\theta`$, while unrestricted readout starts at $`(5/8)\theta^6`$. The [proof](../science/04-weak-parity-endpoint.md) establishes the universal depth-four endpoint upper bound.
+
+## Imperfect classical and quantum records
+
+The [imperfect-record checker](check_imperfect_flags.py) compares the Pauli-diagonal information identity with the direct symmetric-logarithmic-derivative computation for 20 seeded random three-cell circuit instances with correlated three-dimensional quantum records. It tests the score's mean and second moment on 20 independently generated arbitrary mixed input density matrices. For independent binary pure records it checks the full record observable against its compression to the symmetric Dicke subspace for one to six sites, including the exact values $`w_1=3/8`$, $`w_2=7/48`$, and $`\kappa=(1+1/\sqrt2)/4`$.
+
+```text
+20 random pair-gate QFI tests and 20 all-state score tests passed
+1 0.375 1.0
+2 0.14583333333333343 1.0370370370370376
+Full and symmetric-record SLD agree, κ= 0.4267766952966369
+```
+
+The checker further validates 32 exact finite spectral identities for mixed noncommuting records, the three classical flag limits, the streaming accepted Dicke map against the full symmetric projection for two to seven records, and the optimal support choices 10 (local) and 40 (collective) in the finite 40-cell depth-two example.
+
+The numerical columns are support size, collective weight, and ratio to the optimum obtained by separately measuring each flag. The universal upper bounds, finite-confidence result, asymptotic prefactor and streaming resource count are analytical, not inferred from the samples. See [imperfect records](../science/05-imperfect-erasure-records.md) and [collective readout](../science/06-collective-record-readout.md).

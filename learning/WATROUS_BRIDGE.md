@@ -25,7 +25,7 @@ Treat the survivor set $`R`$ as a classical register. Its value selects a block 
 
 ## Two cells and one gate
 
-Let $`m=\mathrm{Tr}(\rho\,Z_1Z_2)`$ be the input parity mean. With independent survival probability $`\eta`$ per cell and direct measurement, the product of both signs has mean $`m`$ on the event that both cells survive. This event has probability $`\eta^2`$.
+Let $`m=\mathrm{Tr}(\rho\,Z_{1}Z_{2})`$ be the input parity mean. With independent survival probability $`\eta`$ per cell and direct measurement, the product of both signs has mean $`m`$ on the event that both cells survive. This event has probability $`\eta^2`$.
 
 Apply a CNOT with cell 1 controlling cell 2. If its unitary is $`U`$, then
 
@@ -58,3 +58,17 @@ Prepare each cell in $`|+\rangle`$ and rotate it around $`Z`$ by $`s_j\theta`$, 
 Use the measurement formalism in Watrous §2.3 to write the Fisher information of a binary endpoint record as $`(\partial_\lambda p)^2/[p(1-p)]`$. A rare outcome can improve the weak-angle order because its probability appears in the denominator. The non-Clifford sweeps use this mechanism. For the unrestricted measurement, resolve complementary pairs and read their two phase-aligned superpositions. The symmetric logarithmic derivative uses a different baseline probability for each pair.
 
 Pull the rare-outcome projector back through the circuit, using the same adjoint-channel idea as in the CNOT example. Its overlap with the vacuum and single-excitation inputs controls how rare that outcome can be. The five-cell depth bound combines that condition with the available pair gates. The [weak-parity proof](../science/04-weak-parity-endpoint.md) gives both the depth converse and the matching exponent. [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory)
+
+## From perfect flags to imperfect quantum records
+
+In Watrous's channel language, an unmarked terminal replacement is a partial trace followed by preparation of a maximally mixed state on that slot. The receiver carries all output slots, together with a calibrated survivor-dependent record. Let $`A_S`$ be the subnormalized record state for joint survival of a candidate support, and $`\tau`$ the record marginal. The symmetric multiplication equation
+
+```math
+(\tau L_S+L_S\tau)/2=A_S
+```
+
+defines the record observable $`L_S`$. For a classical report it is just the posterior joint-survival probability; its square mean determines the information. For a quantum report it is an operator, and measuring its eigenvalue gives the calibrated weight. The equality $`\mathrm{Tr}(\tau L_S^2)=\mathrm{Tr}(A_{S}L_{S})`$ is the second-moment identity needed for the all-state estimator. [Imperfect records](../science/05-imperfect-erasure-records.md)
+
+Watrous's Chapter 3 also gives fidelity as a distinguishability measure. In the imperfect-record model, nearby opposite parity means produce noncommuting output states, so use root fidelity rather than treating the data and record as a fixed common eigenbasis. Fidelity's monotonicity and tensor-product rule allow the same copy lower bound even when classical choices of fresh-copy circuit use earlier readout results.
+
+For two independent cells with survival probability one half and records $`|0\rangle`$ on survival and $`|+\rangle`$ on loss, separately measuring the flags yields joint-survival information $`(3/8)^2=9/64`$. Measuring the two-record observable instead gives $`7/48`$. For larger supports the difference grows exponentially up to a square-root factor. The pure-record observable is supported only on the symmetric sector, so a streaming receiver can keep a coherent Dicke label rather than all record qubits. The finite spectral estimate and receiver are project-specific derivations; the book supplies the foundational channel, measurement and state-discrimination concepts. [Collective record readout](../science/06-collective-record-readout.md)
