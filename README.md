@@ -29,6 +29,12 @@ For classical reports, $`w(S)=\mathbb E[\Pr(S\subseteq R\mid Y)^2]`$. Perfect fl
 
 The last law is for a fixed positive survival rate and fixed finite-dimensional record states, with $`\kappa\gt w_1`$. For survival rate one half and record states $`|0\rangle`$ (survived) and $`|+\rangle`$ (lost), $`w_1=3/8`$, $`w_2=7/48`$ and $`\kappa=(1+1/\sqrt2)/4`$. A streaming symmetric-sector receiver for these pure records needs only logarithmic retained coherent width. With noisy gates of squared retention $`2/5`$, separate record readout favors maximal parity compression, while collective readout without gates already reaches the best exponential information rate. All attempts and the supplied quantum records count. These are results for the unmarked replacement interface, not for loss that is independently visible or for noisy gates in the record receiver.
 
+## How much quantum memory does record readout need?
+
+For $`m`$ independent, identically calibrated noncommuting qubit records, a [one-pass receiver](science/07-streaming-record-memory.md) needs **$`\Theta(\sqrt m)`$ coherent levels** between arrivals to retain any fixed fraction strictly between zero and one of the collective information. Exact attainment requires $`\Theta(m)`$ levels. This includes mixed records and allows unlimited classical storage. The receiver finishes reading the records before it can access the data.
+
+The receiver adds one spin at a time and keeps a band of Hamming weights centered on the counts that contribute most to the signal. The spin labels can be stored classically. For a memory of $`D=o(\sqrt m)`$ levels, the fraction of information retained by the best receiver is $`\exp[-\Theta(m/D^2)]`$. Even if the memory grows too slowly to keep a fixed fraction, any growth to infinity suffices to recover the limiting exponential rate.
+
 ## Weak sign parity at one endpoint
 
 The [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory) companion starts with fresh $`|+\rangle`$ probes and applies a signed $`Z`$ rotation of known magnitude $`\theta`$ at each cell. The parameter is the bias of the product of the signs. After nearest-neighbor gates, an input-independent erasure leaves only one endpoint. That endpoint supplies the sole measurement record on every attempted block.
@@ -48,6 +54,7 @@ These are Fisher informations per attempted block at zero parity bias. On five c
 - [Weak sign parity at one endpoint](science/04-weak-parity-endpoint.md) gives the two- and four-layer circuits and proves the four-layer five-cell endpoint exponent.
 - [Imperfect erasure records](science/05-imperfect-erasure-records.md) gives the exact cover and noisy-path law with classical or quantum records and the matching finite-confidence estimation bound.
 - [Collective record readout](science/06-collective-record-readout.md) establishes the sharp independent-record law, the streaming receiver and its gate-scheduling consequence.
+- [Streaming record memory](science/07-streaming-record-memory.md) proves the cost of exact and approximate collective information and constructs a receiver for mixed records.
 - [Related work](references/RELATED_WORK.md) connects the model with atom-loss readout, shallow shadows and Pauli-path methods.
 
 ## Learn the project
@@ -56,7 +63,7 @@ Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md) for partial trace, c
 
 ## Reproduce the finite checks
 
-With Python and NumPy installed, run `python3 verification/check_frontier.py`, `python3 verification/verify_endpoint_parity.py`, and `python3 verification/check_imperfect_flags.py`. The [verification guide](verification/README.md) describes the support, noise, endpoint Fisher information, and imperfect-record checks.
+With Python and NumPy installed, run `python3 verification/check_frontier.py`, `python3 verification/verify_endpoint_parity.py`, `python3 verification/check_imperfect_flags.py`, and `python3 verification/check_streaming_memory.py`. The [verification guide](verification/README.md) describes the support, noise, endpoint Fisher information, imperfect-record, and streaming checks.
 
 ## Scope
 
