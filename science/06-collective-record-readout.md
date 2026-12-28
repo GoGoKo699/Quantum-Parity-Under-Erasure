@@ -132,6 +132,8 @@ The full symmetric projection is a nested subprojection of every earlier prefix 
 
 At most $`\lceil\log_2(m+1)\rceil`$ qubits of retained Dicke workspace and one incoming flag qubit are needed (with an accept/reject outcome and a classical step counter). A known basis change on each flag precedes the test. The $`j`$th step uses at most order $`j`$ two-level rotations on the known total-weight sectors, and the final measurement basis needs at most order $`m^2`$ two-level rotations. These are ideal finite-dimensional operations and give an abstract $`O(m^2)`$ two-level-rotation count. The construction assumes coherently supplied record qubits, calibrated states, ideal control and terminal workspace; it does not provide a fault-tolerant synthesis or error budget for the exponentially small information scale. The reduction is the symmetric-sector instance of established streaming Schur transforms, not a new Schur transform.
 
+For mixed survival records the other spin sectors can carry signal. The [streaming memory theorem](07-streaming-record-memory.md) keeps all spin sectors available, prices exact saturation, and shows how a narrower band of magnetic coordinates preserves any fixed fraction of the information.
+
 ## Consequence for gate scheduling
 
 With independent homogeneous records and ideal gates, monotonicity under support inclusion gives the exact line information $`w_{m_{\min}}`$, where $`m_{\min}=\lceil n/(2d)\rceil`$ for positive pair depth $`d`$ and $`m_{\min}=n`$ at depth zero. The original inward CNOT sweep attains it.

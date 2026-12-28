@@ -12,6 +12,7 @@
 - [Temporal-Parity-Memory](https://github.com/GoGoKo699/Temporal-Parity-Memory) is the companion investigation of the fresh-probe sign ensemble.
 - [Imperfect erasure records](science/05-imperfect-erasure-records.md) replaces the survival weight with an SLD weight, proves the exact all-unitary cover/path optimum and generalizes the finite-confidence converse by root fidelity.
 - [Collective record readout](science/06-collective-record-readout.md) gives the exact product-record weights, the sharp noncommuting square-root factor, the streaming symmetric-sector receiver, and the new gate-scheduling consequence.
+- [Streaming record memory](science/07-streaming-record-memory.md) proves the square-root coherent dimension for a fixed information fraction, linear dimension for exact saturation, and the exponential penalty below the square-root scale. These are record-only one-pass bounds with unlimited classical storage and ideal control. The matching receiver applies to fixed noncommuting qubit pairs, including mixed states. See [the finite checker](verification/check_streaming_memory.py) for the independent count and spin calculations.
 - [Related work](references/RELATED_WORK.md) gives experiment, theory and source relationships.
 
 ## Learning and verification

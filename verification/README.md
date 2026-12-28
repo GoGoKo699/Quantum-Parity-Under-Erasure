@@ -7,6 +7,7 @@ python -m pip install numpy
 python verification/check_frontier.py
 python verification/verify_endpoint_parity.py
 python verification/check_imperfect_flags.py
+python verification/check_streaming_memory.py
 ```
 
 - **Terminal erasure.** For every matching schedule on paths of one to six cells and depth zero to three, enumerate the reachable Pauli supports in forward time. Compare them with the sets whose backward cones cover the path. The smallest support over all schedules agrees with the [line formula](../science/01-terminal-erasure.md).
@@ -43,3 +44,16 @@ Full and symmetric-record SLD agree, κ= 0.4267766952966369
 The checker further validates 32 exact finite spectral identities for mixed noncommuting records, the three classical flag limits, the streaming accepted Dicke map against the full symmetric projection for two to seven records, and the optimal support choices 10 (local) and 40 (collective) in the finite 40-cell depth-two example.
 
 The numerical columns are support size, collective weight, and ratio to the optimum obtained by separately measuring each flag. The universal upper bounds, finite-confidence result, asymptotic prefactor and streaming resource count are analytical, not inferred from the samples. See [imperfect records](../science/05-imperfect-erasure-records.md) and [collective readout](../science/06-collective-record-readout.md).
+
+## Streaming records
+
+The [streaming checker](check_streaming_memory.py) builds the full tensor-product record observable and measures each prefix spin using swap matrices. It also evaluates the restricted spectral sum by a separate recursion over two classical counts. The cross moment $`S`$ agrees in both calculations. With half-width one, the score second moment $`Q`$ is strictly larger than $`S`$. Without any restriction both recover the collective weight $`w`$. The fraction shown is the guarantee $`S^2/(Qw)`$ for this particular receiver.
+
+```text
+Tilted mean = 0.3060023094
+m=4 w=0.0096730727 S=0.0036163330 Q=0.0052869317 fraction>=0.255722 rank=8
+m=5 w=0.0030478144 S=0.0009908676 Q=0.0015797389 fraction>=0.203919 rank=8
+m=6 w=0.0009615928 S=0.0002501607 Q=0.0004482980 fraction>=0.145171 rank=15
+```
+
+For the [mixed example](../science/07-streaming-record-memory.md#which-moments-matter) the last column is the rank of the linear system imposing all suffix-block commutators at a balanced cut. The nullspace has dimension one, as required for scalar prefix effects. The checker also finds a larger nullspace for a commuting pair and verifies the symmetric support rank for a pure survival state. These small instances check the calculations. The resource bounds follow from the [streaming proof](../science/07-streaming-record-memory.md).

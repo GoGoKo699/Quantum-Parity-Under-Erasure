@@ -1,6 +1,6 @@
 # Parity readout learning map
 
-The twelve background milestones connect quantum states and Pauli coordinates to measurement after loss. The eighteen research milestones track the two directions of the argument. The upper bound follows the signal through allowed gates, and the construction turns that same geometric and noise accounting into a circuit and estimator. The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook foundations, gives a two-cell example, and connects them to imperfect records and the weak-sign endpoint problem.
+The twelve background milestones connect quantum states and Pauli coordinates to measurement after loss. The eighteen research milestones track the two directions of the argument. The upper bound follows the signal through allowed gates, and the construction turns that same geometric and noise accounting into a circuit and estimator. The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook foundations, gives a two-cell example, and connects them to imperfect records, streaming quantum memory and the weak-sign endpoint problem.
 
 ## Background and preliminaries
 
@@ -330,17 +330,17 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Read.** [Estimation](../science/03-estimation.md) · [Watrous §§3.1, 3.2](WATROUS_BRIDGE.md#reading-route) · [Imperfect records](../science/05-imperfect-erasure-records.md#finite-confidence-copy-law).
 
-### M28 An inaccessible parity
+### M28 The cost of lost information
 
-**Question.** What occurs when every feasible route has zero information?
+**Question.** How does losing part of the record differ from losing the parity signal altogether?
 
-**Target.** Show that the hard-family outputs coincide when every eligible path has zero surviving squared gain. Explain why more copies cannot recover parity in this regime.
+**Target.** Show that the hard-family outputs coincide when every eligible path has zero surviving squared gain. Explain why more copies cannot recover parity in this regime. For noncommuting records with positive information, use the bound at a single memory cut and then at repeated cuts to identify the cost of storing too few coherent levels.
 
-**Dependencies.** M17, M23, M27.
+**Dependencies.** M17, M23, M25, M27.
 
-**Connection.** Zero value is an identifiability obstruction. Very small positive value instead yields an expensive but attainable estimate.
+**Connection.** Zero value is an identifiability obstruction. A very small positive value still allows an estimate. For qubit records, the limiting exponential rate can be optimal even while the fraction of information retained vanishes.
 
-**Read.** [Estimation](../science/03-estimation.md) · [Watrous §3.1](WATROUS_BRIDGE.md#reading-route).
+**Read.** [Estimation](../science/03-estimation.md) · [Watrous §3.1](WATROUS_BRIDGE.md#reading-route) · [Repeated compression](../science/07-streaming-record-memory.md#repeated-compression).
 
 ### M29 Checking the model boundary
 
@@ -350,18 +350,18 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 
 **Dependencies.** M12, M17, M23, M25.
 
-**Connection.** The example gives a concrete test for whether a hardware proposal uses the terminal-erasure model or a more powerful interface. For the five-cell weak-sign experiment, trace which gates can influence the surviving endpoint in four pair layers. Connect the vacuum and single-excitation probabilities to the endpoint Fisher bound. For pure independent records, explain how the nested symmetric-subspace projection retains only a Dicke label. Account for early rejections and distinguish ideal collective record control from a perfect classical flag.
+**Connection.** The example gives a concrete test for whether a hardware proposal uses the terminal-erasure model or a more powerful interface. For the five-cell weak-sign experiment, trace which gates can influence the surviving endpoint in four pair layers. Connect the vacuum and single-excitation probabilities to the endpoint Fisher bound. For pure survival records, explain the nested symmetric-subspace projection. For mixed records, track the spin path classically and a band of counts coherently. Explain why the score second moment needs a separate bound even when all rejections score zero.
 
-**Read.** [Terminal erasure](../science/01-terminal-erasure.md) · [weak sign parity](../science/04-weak-parity-endpoint.md) · [Collective record readout](../science/06-collective-record-readout.md#streaming-receiver-for-pure-qubit-survival-records).
+**Read.** [Terminal erasure](../science/01-terminal-erasure.md) · [weak sign parity](../science/04-weak-parity-endpoint.md) · [Collective record readout](../science/06-collective-record-readout.md#streaming-receiver-for-pure-qubit-survival-records) · [Keeping part of a record coherent](WATROUS_BRIDGE.md#keeping-part-of-a-record-coherent).
 
 ### M30 One measurement design rule
 
 **Question.** How do circuit geometry, gate noise and terminal loss jointly determine statistical cost?
 
-**Target.** Identify the permitted support transitions and calibrated weights, find an optimal path or cover, implement its circuit, and apply the matching statistical guarantee.
+**Target.** Identify the permitted support transitions and calibrated weights, find an optimal path or cover, implement its circuit, and apply the matching statistical guarantee. For independent noncommuting qubit records, compare the memory needed to keep a fixed fraction of the information with the requirement for exact saturation.
 
 **Dependencies.** M17–M29.
 
 **Connection.** Connect the optimal information, the constructive measurement, and its lower bound on copies within a single accounting of physical resources. For weak sign parity, form a table of information per attempted block for the fixed non-Clifford sweep, matched Clifford circuit, and full-system measurement. Identify which readout restriction changes the weak-angle order on five cells. Synthesize the perfect, uninformative, separately measured, and collective flag cases; explain why noncommuting flag states can improve the whole parity information exponentially without adding preprocessing gates.
 
-**Read.** [Estimation](../science/03-estimation.md) · [weak sign parity](../science/04-weak-parity-endpoint.md) · [Collective record readout](../science/06-collective-record-readout.md).
+**Read.** [Estimation](../science/03-estimation.md) · [weak sign parity](../science/04-weak-parity-endpoint.md) · [Collective record readout](../science/06-collective-record-readout.md) · [Streaming theorem](../science/07-streaming-record-memory.md#task-and-result) · [Exact memory](../science/07-streaming-record-memory.md#exact-readout-requires-more-memory).

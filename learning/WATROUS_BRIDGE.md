@@ -12,8 +12,9 @@ The educational anchor is John Watrous, *The Theory of Quantum Information*, Cam
 | States, channels, and measurements | [Chapter 2, §§2.1–2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | The unknown state, a known circuit followed by a flagged channel, and readout probabilities |
 | Discrimination and fidelity | [Chapter 3, §§3.1–3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | Two nearby parity means as a test, and the amount of evidence a record can retain |
 | Mixed-unitary channels | [Chapter 4, §4.1.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.4.pdf) | Pauli mixtures and depolarization with known attenuation |
+| Permutations and symmetric subspaces | [Chapter 7, §7.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) | Prefix projections and the support of the pure-record observable |
 
-The [milestone map](MILESTONES.md) follows the project argument. The science pages derive the geometric limit, the noisy-circuit optimum, the statistical guarantee, and the weak-sign endpoint bound.
+The [milestone map](MILESTONES.md) follows the project argument. The science pages derive the geometric limit, the noisy-circuit optimum, the statistical guarantee, the weak-sign endpoint bound, and the cost of keeping a quantum record coherent.
 
 ## Registers, coordinates, and flags
 
@@ -72,3 +73,15 @@ defines the record observable $`L_S`$. For a classical report it is just the pos
 Watrous's Chapter 3 also gives fidelity as a distinguishability measure. In the imperfect-record model, nearby opposite parity means produce noncommuting output states, so use root fidelity rather than treating the data and record as a fixed common eigenbasis. Fidelity's monotonicity and tensor-product rule allow the same copy lower bound even when classical choices of fresh-copy circuit use earlier readout results.
 
 For two independent cells with survival probability one half and records $`|0\rangle`$ on survival and $`|+\rangle`$ on loss, separately measuring the flags yields joint-survival information $`(3/8)^2=9/64`$. Measuring the two-record observable instead gives $`7/48`$. For larger supports the difference grows exponentially up to a square-root factor. The pure-record observable is supported only on the symmetric sector, so a streaming receiver can keep a coherent Dicke label rather than all record qubits. The finite spectral estimate and receiver are project-specific derivations; the book supplies the foundational channel, measurement and state-discrimination concepts. [Collective record readout](../science/06-collective-record-readout.md)
+
+## Keeping part of a record coherent
+
+Watrous §§2.2–2.3 let us describe a detector that keeps a classical outcome and a quantum state. Each outcome selects a completely positive map. Its output trace includes the probability of reaching that branch. Apply the same map to the average record and to the all-survive substate. The two outputs now describe exactly the information available to the next step. This is why the [memory converse](../science/07-streaming-record-memory.md#why-small-memories-lose-information) bounds a pair of operators in each branch.
+
+Watrous Proposition 7.1 writes the projector onto the symmetric subspace as the average of permutations. Every permutation-invariant observable commutes with this projector, even if the observable has nonzero components outside that subspace. This distinction matters when the survival record is mixed.
+
+Think of a measurement on a prefix of four records. Its computational basis has 16 strings, but their counts of ones run only from zero to four. Once the total spin and its path are known, there is at most one vector for each count. For the [mixed example](../science/07-streaming-record-memory.md#which-moments-matter) the signal-weighted mean count is about 1.224. The half-width-one test accepts counts one and two together. Asking which count occurred would erase their coherence. A count test at every prefix keeps the live register small even on a long stream.
+
+There are two different costs to track. Rejected shots score zero, so the score correlates less strongly with actual survival. On accepted shots the final observable can still connect the allowed band to its complement, so the score variance needs its own calculation. In Watrous's measurement notation the effect on a retained subspace with projector $`P`$ is $`P M_y P`$ for outcome $`y`$. If the original observable was $`L`$, the second moment uses $`P L^2 P`$. Squaring the compressed observable would miss the positive term $`P L(I-P)L P`$.
+
+The [streaming receiver](../science/07-streaming-record-memory.md) combines this measurement rule with angular momentum addition and probability estimates for two correlated counts. Those additional ingredients explain why a square-root number of levels keeps a fixed fraction of the information, while exact readout needs linearly many. [Research sources](../references/RELATED_WORK.md#coherent-storage-between-records)
