@@ -365,3 +365,9 @@ The twelve background milestones connect quantum states and Pauli coordinates to
 **Connection.** Connect the optimal information, the constructive measurement, and its lower bound on copies within a single accounting of physical resources. For weak sign parity, form a table of information per attempted block for the fixed non-Clifford sweep, matched Clifford circuit, and full-system measurement. Identify which readout restriction changes the weak-angle order on five cells. Synthesize the perfect, uninformative, separately measured, and collective flag cases; explain why noncommuting flag states can improve the whole parity information exponentially without adding preprocessing gates.
 
 **Read.** [Estimation](../science/03-estimation.md) · [weak sign parity](../science/04-weak-parity-endpoint.md) · [Collective record readout](../science/06-collective-record-readout.md) · [Streaming theorem](../science/07-streaming-record-memory.md#task-and-result) · [Exact memory](../science/07-streaming-record-memory.md#exact-readout-requires-more-memory).
+
+## Exact streaming memory is set by the spectrum
+
+Count the spectral products for two copies of the lists (1, 2, 4) and (1, 2, 5). Which repeated products survive a generic perturbation, and which require exact resonance?
+
+[Starting result](../science/07-streaming-record-memory.md) · [Solution](../science/record-spectrum.md) · [Finite example](../verification/check_record_spectrum.py)

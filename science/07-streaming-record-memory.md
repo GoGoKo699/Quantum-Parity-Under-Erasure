@@ -228,3 +228,7 @@ When $`A`$ has rank one, the [Dicke matrix](06-collective-record-readout.md#stre
 Now $`E_y\otimes I`$ preserves that subspace at every cut $`k\lt m`$. Applied to $`v^{\otimes m}`$ it leaves the last factor equal to $`v`$. Symmetry forces the image to be a multiple of $`v^{\otimes m}`$, including the possible zero image. Hence every $`v^{\otimes k}`$ is an eigenvector of $`E_y`$. Nonorthogonal eigenvectors of a Hermitian operator have the same eigenvalue, and any two unit vectors can be joined through a vector overlapping both. These powers span the symmetric prefix, so the scalar argument at $`k=m-1`$ forces $`D\ge m`$.
 
 The exact and approximate thresholds apply to a calibrated record measured before any data access. A receiver coupling incoming records to a persistent data register has a different memory budget. The [finite checks](../verification/README.md#streaming-records) test the moment identity, the distinction between score moments, and the balanced-cut commutant.
+
+## Exact streaming memory is set by the spectrum
+
+For a pure survival record in any finite dimension, the exact streaming memory equals the number of distinct length-(m−1) products of occupied eigenvalues of the average record. Equal spacings of the logarithms can lower a polynomial memory cost to a linear one. See the [derivation and assumptions](record-spectrum.md).
