@@ -69,6 +69,12 @@ With Python and NumPy installed, run `python3 verification/check_frontier.py`, `
 
 The cover and noise results concern estimating the expectation of one specified Pauli parity from consumed input copies. The weak-sign result concerns the specified fresh-probe ensemble and a known rotation angle. The original perfect flags are input-independent and revealed at the end of preprocessing. The imperfect-record extension instead supplies unmarked maximally mixed replacements and a calibrated, possibly quantum, survivor-dependent record with independent data and flag states conditional on the survivor set. In-circuit noise is modeled separately on the encoded register as a composition of known Pauli-diagonal maps. Reliable early measurements, reset, spare qubits, and loss during gates change the available controls or the channel.
 
+## Exact streaming memory is set by the spectrum
+
+For a pure survival record in any finite dimension, the exact streaming memory equals the number of distinct length-(m−1) products of occupied eigenvalues of the average record. Equal spacings of the logarithms can lower a polynomial memory cost to a linear one.
+
+[Proof and scope](science/record-spectrum.md) · [Reproduce the calculation](verification/README.md#record-spectrum)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

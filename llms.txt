@@ -24,3 +24,8 @@
 The cover and noise results target one expectation on arbitrary supplied states. The weak-sign benchmark uses fresh plus probes, known-angle signed rotations, and one surviving endpoint. The circuit is limited to the input cells before loss. The flags may correlate across cells, while their law is independent of the input state and choices of gates. The noisy-circuit proof further uses composable Pauli-diagonal maps and independence between erasure flags and in-circuit noise.
 
 For the imperfect-record model, erased slots are filled with unmarked maximally mixed qubits; the supplied survivor-dependent quantum records are independent of the data conditional on the survivor set. Separate record measurements are a restricted comparator with classical feedforward and later unrestricted joint data readout. Quantum record coherence, not an extra pre-loss ancilla, enables the collective gain. The Rényi-2 exponent and streaming Schur methods have earlier sources; the project derives their finite weights and fixed-parity consequences.
+
+## Exact streaming memory is set by the spectrum
+
+- [Argument and assumptions](science/record-spectrum.md) — For a pure survival record in any finite dimension, the exact streaming memory equals the number of distinct length-(m−1) products of occupied eigenvalues of the average record. Equal spacings of the logarithms can lower a polynomial memory cost to a linear one.
+- [Finite example](verification/check_record_spectrum.py) — Exact score equality only. Small spectral splittings do not imply small approximate memory from this argument.

@@ -57,3 +57,23 @@ m=6 w=0.0009615928 S=0.0002501607 Q=0.0004482980 fraction>=0.145171 rank=15
 ```
 
 For the [mixed example](../science/07-streaming-record-memory.md#which-moments-matter) the last column is the rank of the linear system imposing all suffix-block commutators at a balanced cut. The nullspace has dimension one, as required for scalar prefix effects. The checker also finds a larger nullspace for a commuting pair and verifies the symmetric support rank for a pure survival state. These small instances check the calculations. The resource bounds follow from the [streaming proof](../science/07-streaming-record-memory.md).
+
+## record-spectrum
+
+[Proof](../science/record-spectrum.md) · [Script](check_record_spectrum.py)
+
+Three copies, equal survival amplitudes and diagonal spectra proportional to (1,2,4) and (1,2,5). Build the ungrouped 27-dimensional score as an exact rational matrix. Take ranks of the matrix and its stacked prefix slices directly. This detects product collisions independently of counting their logarithms.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_record_spectrum.py
+```
+
+Expected output follows.
+
+```text
+prefix and full ranks (5, 7) (6, 10)
+```
+
+Exact score equality only. Small spectral splittings do not imply small approximate memory from this argument.
